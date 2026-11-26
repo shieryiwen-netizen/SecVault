@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="zh-CN" data-theme="light">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>SecVault · 安全设备账号保险库</title>
+    <link rel="stylesheet" href="assets/style.css"/>
+</head>
+<body>
+    <!-- 解锁 / 首次创建 -->
+    <div id="login-screen" class="login-screen hidden">
+        <div class="login-bg"></div>
+        <div class="login-card">
+            <div class="login-logo">
+                <span class="logo-mark" id="logo-mark"></span>
+                <div>
+                    <div class="login-title">SecVault</div>
+                    <div class="login-subtitle">安全设备账号保险库</div>
+                </div>
+            </div>
+            <div id="login-mode-unlock">
+                <p class="login-hint">输入主密码解锁</p>
+                <div class="field">
+                    <input type="password" id="login-password" placeholder="主密码" autocomplete="off"/>
+                    <button class="icon-btn" id="login-toggle" title="显示/隐藏"></button>
+                </div>
+                <div class="form-error" id="login-error"></div>
+                <button class="btn primary block" id="login-submit">解锁</button>
+            </div>
+            <div id="login-mode-create" class="hidden">
+                <p class="login-hint">首次使用，请设置主密码。<b>忘记主密码将无法找回任何数据</b>，请务必牢记。</p>
+                <div class="field">
+                    <input type="password" id="create-password" placeholder="主密码（至少 8 位）" autocomplete="off"/>
+                </div>
+                <div class="strength-row">
+                    <div class="strength-bar"><div id="create-strength-fill"></div></div>
+                    <span id="create-strength-label" class="strength-label"></span>
+                </div>
+                <div class="field">
+                    <input type="password" id="create-password2" placeholder="确认主密码" autocomplete="off"/>
+                </div>
+                <div class="form-error" id="create-error"></div>
+                <button class="btn primary block" id="create-submit">创建保险库</button>
+            </div>
+        </div>
+        <div class="login-footnote">数据以 AES-256-GCM 加密存储于本机 · 无任何网络功能</div>
+    </div>
+
+    <!-- 主界面 -->
+    <div id="app-shell" class="app-shell hidden">
+        <aside class="sidebar">
+            <div class="brand">
+                <span class="logo-mark" id="logo-mark-side"></span>
+                <span class="brand-name">SecVault</span>
+            </div>
+            <nav class="side-nav">
+                <button class="nav-item active" data-view="all" id="nav-all">
+                    <span class="nav-icon" data-icon="grid"></span>全部条目
+                    <span class="nav-count" id="nav-all-count">0</span>
+                </button>
+                <div class="nav-label">分组</div>
+                <div id="nav-groups"></div>
+                <div class="nav-label">工具</div>
+                <button class="nav-item" id="nav-health"><span class="nav-icon" data-icon="health"></span>密码体检</button>
+                <button class="nav-item" id="nav-audit"><span class="nav-icon" data-icon="list"></span>审计日志</button>
+                <button class="nav-item" id="nav-settings"><span class="nav-icon" data-icon="gear"></span>设置</button>
+            </nav>
+            <div class="side-bottom">
+                <button class="icon-btn" id="theme-toggle" title="切换深色/浅色"></button>
+                <button class="icon-btn" id="open-folder" title="打开数据文件夹"></button>
+                <button class="btn ghost" id="lock-btn"></button>
+            </div>
+        </aside>
+
+        <main class="main">
+            <header class="topbar">
+                <div class="search-box">
+                    <span class="search-icon" data-icon="search"></span>
+                    <input id="search-input" type="text" placeholder="搜索设备名称、URL、账号、备注…" autocomplete="off"/>
+                </div>
+                <div class="topbar-actions">
+                    <button class="btn ghost" id="btn-import">导入</button>
+                    <button class="btn ghost" id="btn-export">导出</button>
+                    <button class="btn primary" id="btn-add">＋ 新增</button>
+                </div>
+            </header>
+            <div class="list-meta" id="list-meta"></div>
+            <div class="table-wrap">
+                <table class="entry-table" id="entry-table">
+                    <thead>
+                        <tr>
+                            <th style="width:24%">设备</th>
+                            <th style="width:20%">URL / IP</th>
+                            <th style="width:15%">账号</th>
+                            <th style="width:13%">密码</th>
+                            <th style="width:11%">分组</th>
+                            <th style="width:12%">改密日期</th>
+                            <th class="th-actions" style="width:5%"></th>
+                        </tr>
+                    </thead>
+                    <tbody id="entry-tbody"></tbody>
+                </table>
+                <div id="empty-state" class="empty-state hidden">
+                    <div class="empty-icon"></div>
+                    <div class="empty-title">这里还是空的</div>
+                    <div class="empty-sub">点右上角「新增」手动添加，或点「导入」把现有 Excel/CSV 一键导入</div>
+                </div>
+            </div>
+        </main>
+    </div>
+
+    <div id="modal-root"></div>
+    <div id="toast-root" class="toast-root"></div>
+
+    <script src="assets/app.js"></script>
+</body>
+</html>
